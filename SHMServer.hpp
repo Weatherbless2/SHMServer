@@ -2,6 +2,7 @@
 #ifndef SHMSERVER_HPP
 #define SHMSERVER_HPP
 
+#include <inttypes.h>
 #include <string>
 #include <thread>
 #include <vector>
@@ -140,8 +141,9 @@ public:
                             }
                             else
                             {
-                                fprintf(stderr, "SHMServer Channel:%d ChannelName:%s SendQueue full, misss Msg:%u\n", 
-                                        m_AllChannel[i].ChannelID, m_AllChannel[i].ChannelName, m_Msg.MsgID);
+                                fprintf(stderr, "SHMServer Channel:%d ChannelName:%s SendQueue full, misss Msg:%lu\n",
+                                        m_AllChannel[i].ChannelID, m_AllChannel[i].ChannelName,
+                                        static_cast<unsigned long>(m_Msg.MsgID));
                             }
                         }
                     }
@@ -203,7 +205,7 @@ public:
                         bool ret = m_pRecvQueue->Push(m_Msg);
                         if(!ret)
                         {
-                            fprintf(stderr, "SHMServer Channel:%d ChannelName:%s m_pRecvQueue full, misss Msg:%u\n", 
+                            fprintf(stderr, "SHMServer Channel:%d ChannelName:%s m_pRecvQueue full, misss Msg:%" PRIu64 "\n",
                                     m_AllChannel[i].ChannelID, m_AllChannel[i].ChannelName, m_Msg.MsgID);
                         }
                         // fprintf(stdout, "SHMServer recv Data from Channnel:%d Msg:%u\n", m_AllChannel[i].ChannelID, m_Msg.MsgID);
@@ -252,7 +254,8 @@ public:
                         }
                         else
                         {
-                            fprintf(stderr, "SHMServer Channel:%u ChannelName:%s SendQueue full, miss Msg:%u\n", m_Msg.ChannelID, m_AllChannel[m_Msg.ChannelID].ChannelName, m_Msg.MsgID);
+                            fprintf(stderr, "SHMServer Channel:%u ChannelName:%s SendQueue full, miss Msg:%" PRIu64 "\n",
+                                    m_Msg.ChannelID, m_AllChannel[m_Msg.ChannelID].ChannelName, m_Msg.MsgID);
                         }
                     }
                 }

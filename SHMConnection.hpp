@@ -1,6 +1,7 @@
 #ifndef SHMCONNECTION_HPP
 #define SHMCONNECTION_HPP
 
+#include <inttypes.h>
 #include <sys/shm.h>
 #include <sys/stat.h>
 #include <sys/mman.h>
@@ -174,7 +175,7 @@ public:
             }
             else
             {
-                fprintf(stderr, "SHMConnection::HandleMsg %s send msg to %s failed by Channel:%d msg:%u\n", 
+                fprintf(stderr, "SHMConnection::HandleMsg %s send msg to %s failed by Channel:%d msg:%" PRIu64 "\n",
                         m_ClientName, m_ServerName.c_str(), m_ChannelID, m_DataMsg.MsgID);
             }
         }
